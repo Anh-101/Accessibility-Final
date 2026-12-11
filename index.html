@@ -5,45 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Outdoor Photography Sidebar</title>
   <link rel="stylesheet" href="styles.css">
-
   <style>
-    /* Keep the link appearance on plain text. */
-    .terms span,
-    details li {
+    .terms span {
       text-decoration: underline;
       text-underline-offset: 0.2em;
     }
 
-    details li {
-      display: block;
-      min-height: 48px;
-      padding: 12px 14px;
-      border-radius: 0.25rem;
-      background: #282a2c;
-      color: #8ed1ff;
-      overflow-wrap: anywhere;
+    /* Let keyboard users preview the focus outline without leaving the sidebar. */
+    details a[aria-disabled="true"] {
+      cursor: default;
+      scroll-margin-block: 6px;
     }
 
-    @media (max-width: 20rem) {
-      details li {
-        padding-inline: 0.625rem;
-      }
+    details a:focus-visible {
+      outline: 3px solid #ffeb3b;
+      outline-offset: 2px;
     }
   </style>
 </head>
-
 <body>
   <main>
     <h1>
-      <button class="menu-button" type="button"
-        popovertarget="sidebar" aria-label="Sidebar menu">
+      <button class="menu-button" type="button" popovertarget="sidebar" aria-label="Sidebar menu">
         <span class="menu-icon" aria-hidden="true">☰</span>
         <span class="close-icon" aria-hidden="true">×</span>
       </button>
     </h1>
 
     <aside id="sidebar" popover="auto" aria-label="Blog sidebar">
-
       <section class="profile" aria-labelledby="author">
         <div class="avatar" aria-hidden="true"></div>
         <h2 id="author">Scott Simmons</h2>
@@ -52,22 +41,17 @@
 
       <section class="newsletter" aria-labelledby="updates">
         <h2 id="updates">Get Updates with Substack</h2>
-
         <label for="email">Email address</label>
-
         <div class="signup-row">
-          <input id="email" type="email"
-            placeholder="Type your email" disabled>
+          <input id="email" type="email" placeholder="Type your email" disabled>
           <button type="button" disabled>Subscribe</button>
         </div>
-
         <p class="terms">
           By subscribing you agree to Substack’s
           <span>Terms of Use</span>,
           <span>Privacy Policy</span> and
           <span>information collection notice</span>.
         </p>
-
         <p class="substack">
           <svg aria-hidden="true" viewBox="0 0 16 19" fill="#aaa">
             <path d="M0 0h16v2H0zM0 4h16v2H0zM0 8h16v11l-8-4.5L0 19z"/>
@@ -76,159 +60,131 @@
         </p>
       </section>
 
+      <!-- Each bird is a focusable, disabled link with no destination. -->
       <section aria-label="Bird species">
-
-        <!-- Raptors -->
         <details>
           <summary>
             <span>Raptors</span>
             <small>7 species</small>
-
-            <svg aria-hidden="true" width="20" height="20"
-              viewBox="0 0 24 24">
-              <path d="M5 9L12 16L19 9"
-                fill="none" stroke="currentColor" stroke-width="2"/>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24">
+              <path d="M5 9L12 16L19 9" fill="none" stroke="currentColor" stroke-width="2"/>
             </svg>
           </summary>
-
           <ul>
-            <li>Bald Eagle</li>
-            <li>Red-shouldered Hawk</li>
-            <li>Swallow-tailed Kite</li>
-            <li>Snail Kite</li>
-            <li>Osprey</li>
-            <li>Turkey Vulture</li>
-            <li>Black Vulture</li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Bald Eagle</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Red-shouldered Hawk</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Swallow-tailed Kite</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Snail Kite</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Osprey</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Turkey Vulture</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Black Vulture</a></li>
           </ul>
         </details>
 
-        <!-- Warblers -->
         <details>
           <summary>
             <span>Warblers</span>
             <small>22 species</small>
-
-            <svg aria-hidden="true" width="20" height="20"
-              viewBox="0 0 24 24">
-              <path d="M5 9L12 16L19 9"
-                fill="none" stroke="currentColor" stroke-width="2"/>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24">
+              <path d="M5 9L12 16L19 9" fill="none" stroke="currentColor" stroke-width="2"/>
             </svg>
           </summary>
-
           <ul>
-            <li>Worm-eating Warbler</li>
-            <li>Louisiana Waterthrush</li>
-            <li>Northern Waterthrush</li>
-            <li>Black-and-white Warbler</li>
-            <li>Common Yellowthroat</li>
-            <li>American Redstart</li>
-            <li>Cape May Warbler</li>
-            <li>Northern Parula</li>
-            <li>Magnolia Warbler</li>
-            <li>Bay-breasted Warbler</li>
-            <li>Blackburnian Warbler</li>
-            <li>Yellow Warbler</li>
-            <li>Blackpoll Warbler</li>
-            <li>Chestnut-sided Warbler</li>
-            <li>Black-throated Blue Warbler</li>
-            <li>Palm Warbler</li>
-            <li>Pine Warbler</li>
-            <li>Yellow-rumped Warbler</li>
-            <li>Yellow-throated Warbler</li>
-            <li>Prairie Warbler</li>
-            <li>Black-throated Green Warbler</li>
-            <li>Yellow-breasted Chat</li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Worm-eating Warbler</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Louisiana Waterthrush</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Northern Waterthrush</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Black-and-white Warbler</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Common Yellowthroat</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">American Redstart</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Cape May Warbler</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Northern Parula</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Magnolia Warbler</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Bay-breasted Warbler</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Blackburnian Warbler</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Yellow Warbler</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Blackpoll Warbler</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Chestnut-sided Warbler</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Black-throated Blue Warbler</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Palm Warbler</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Pine Warbler</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Yellow-rumped Warbler</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Yellow-throated Warbler</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Prairie Warbler</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Black-throated Green Warbler</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Yellow-breasted Chat</a></li>
           </ul>
         </details>
 
-        <!-- Sparrows -->
         <details>
           <summary>
             <span>Sparrows</span>
             <small>21 species</small>
-
-            <svg aria-hidden="true" width="20" height="20"
-              viewBox="0 0 24 24">
-              <path d="M5 9L12 16L19 9"
-                fill="none" stroke="currentColor" stroke-width="2"/>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24">
+              <path d="M5 9L12 16L19 9" fill="none" stroke="currentColor" stroke-width="2"/>
             </svg>
           </summary>
-
           <ul>
-            <li>Bachman's Sparrow</li>
-            <li>Grasshopper Sparrow</li>
-            <li>Henslow's Sparrow</li>
-            <li>Le Conte's Sparrow</li>
-            <li>Saltmarsh Sparrow</li>
-            <li>Nelson's Sparrow</li>
-            <li>Chipping Sparrow</li>
-            <li>Clay-colored Sparrow</li>
-            <li>Field Sparrow</li>
-            <li>White-throated Sparrow</li>
-            <li>White-crowned Sparrow</li>
-            <li>Lark Sparrow</li>
-            <li>Vesper Sparrow</li>
-            <li>Savannah Sparrow</li>
-            <li>Fox Sparrow</li>
-            <li>Song Sparrow</li>
-            <li>Swamp Sparrow</li>
-            <li>Lincoln's Sparrow</li>
-            <li>Dark-eyed Junco</li>
-            <li>Eastern Towhee</li>
-            <li>Spotted Towhee</li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Bachman's Sparrow</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Grasshopper Sparrow</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Henslow's Sparrow</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Le Conte's Sparrow</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Saltmarsh Sparrow</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Nelson's Sparrow</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Chipping Sparrow</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Clay-colored Sparrow</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Field Sparrow</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">White-throated Sparrow</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">White-crowned Sparrow</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Lark Sparrow</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Vesper Sparrow</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Savannah Sparrow</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Fox Sparrow</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Song Sparrow</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Swamp Sparrow</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Lincoln's Sparrow</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Dark-eyed Junco</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Eastern Towhee</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Spotted Towhee</a></li>
           </ul>
         </details>
 
-        <!-- Blackbirds -->
         <details>
           <summary>
             <span>Blackbirds</span>
             <small>7 species</small>
-
-            <svg aria-hidden="true" width="20" height="20"
-              viewBox="0 0 24 24">
-              <path d="M5 9L12 16L19 9"
-                fill="none" stroke="currentColor" stroke-width="2"/>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24">
+              <path d="M5 9L12 16L19 9" fill="none" stroke="currentColor" stroke-width="2"/>
             </svg>
           </summary>
-
           <ul>
-            <li>Bobolink</li>
-            <li>Red-winged Blackbird</li>
-            <li>Yellow-headed Blackbird</li>
-            <li>Rusty Blackbird</li>
-            <li>Eastern Meadowlark</li>
-            <li>Shiny Cowbird</li>
-            <li>Bronzed Cowbird</li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Bobolink</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Red-winged Blackbird</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Yellow-headed Blackbird</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Rusty Blackbird</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Eastern Meadowlark</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Shiny Cowbird</a></li>
+            <li><a role="link" aria-disabled="true" tabindex="0">Bronzed Cowbird</a></li>
           </ul>
         </details>
-
       </section>
 
-      <!-- Follow button and ranking image -->
       <div class="blog-links">
         <span class="follow-display">
-          <svg viewBox="0 0 24 24"
-            aria-hidden="true" fill="currentColor">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
             <path d="M10 2Q12 0 14 2L23 11Q24 12 23 14L15 22H9L1 14Q0 12 1 11Z"/>
-            <path d="M6 13L13 6M9 16L14 11M12 19L15 16"
-              fill="none" stroke="#486c18" stroke-width="2.4"/>
+            <path d="M6 13L13 6M9 16L14 11M12 19L15 16" fill="none" stroke="#486c18" stroke-width="2.4"/>
           </svg>
           Follow
         </span>
-
         <div class="ranking-link">
-          <img src="images/birding-top-1000.png"
-            alt="Fatbirder’s Birding Top 1000 rankings">
+          <img src="images/birding-top-1000.png" alt="Fatbirder’s Birding Top 1000 rankings">
         </div>
       </div>
 
-      <!-- Blog information -->
       <div class="blog-info">
         <p>Blog Archive</p>
         <p>Labels</p>
       </div>
-
     </aside>
   </main>
 </body>
