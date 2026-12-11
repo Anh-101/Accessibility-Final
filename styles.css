@@ -1,0 +1,450 @@
+/* The closed page contains just one button. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #141414;
+  color: #f5f5f5;
+  font: 1rem/1.5 Arial, sans-serif;
+  color-scheme: dark;
+}
+
+/* Keep the toggle at the top left at every zoom level. */
+main {
+  --panel-width: 22rem;
+  --top-bar: 5rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: var(--panel-width);
+}
+
+h1 {
+  margin: 0;
+  padding: 1rem;
+  height: var(--top-bar);
+  font-size: 1.125rem;
+}
+
+.menu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  max-width: 100%;
+  white-space: normal;
+  height: 100%;
+  vertical-align: top;
+  padding: 0;
+  color: inherit;
+  background: #252525;
+  border: 1px solid #626262;
+  border-radius: 0.5rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* The same button shows an X when the sidebar is open. */
+.menu-icon,
+.close-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+  font-weight: normal;
+}
+
+.close-icon {
+  display: none;
+}
+
+main:has(:popover-open) .menu-icon {
+  display: none;
+}
+
+main:has(:popover-open) .close-icon {
+  display: inline;
+}
+
+main:has(:popover-open) h1 {
+  background: #1d1d1d;
+  border-right: 1px solid #444;
+}
+
+/* Align the popover with the left edge, just below the button.
+   Only the list scrolls, so the button stays within reach. */
+#sidebar {
+  position: fixed;
+  top: var(--top-bar);
+  right: auto;
+  bottom: auto;
+  left: 0;
+  width: 100%;
+  max-width: var(--panel-width);
+  /* The second height follows the browser's changing visible area on mobile. */
+  height: calc(100vh - var(--top-bar));
+  height: calc(100dvh - var(--top-bar));
+  margin: 0;
+  padding: 0 1rem 1rem;
+  border: none;
+  border-right: 1px solid #444;
+  background: #1d1d1d;
+  color: inherit;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior-y: contain;
+  scroll-padding-block: 0.625rem;
+}
+
+/* The first Tab inside the sidebar offers a shortcut to the birds. */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  top: 0.25rem;
+  padding: 0.75rem;
+  color: white;
+  background: #1d1d1d;
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  position: static;
+  display: block;
+  transform: none;
+}
+
+/* The gray circle is decorative. The heading gives the author's name. */
+.profile {
+  text-align: center;
+  padding: 3.5rem 0 4rem;
+}
+
+.avatar {
+  width: 9rem;
+  aspect-ratio: 1;
+  max-width: 100%;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #868686;
+}
+
+.profile h2 {
+  margin: 1.75rem 0 1.5rem;
+  font-size: 1.0625rem;
+  color: #e4e4e4;
+  text-transform: uppercase;
+}
+
+.profile-display {
+  max-width: 100%;
+  cursor: default;
+  display: inline-block;
+  padding: 0.625rem 1.5rem;
+  min-height: 44px;
+  color: #81ccff;
+  border: 1px solid #55b5f9;
+  border-radius: 2rem;
+  font-size: 0.9375rem;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* Display-only newsletter area. */
+.newsletter {
+  margin: 1.5rem 0 3rem;
+}
+
+.newsletter h2 {
+  margin: 0 0 0.875rem;
+  font-size: 1.1875rem;
+  color: #e4e4e4;
+}
+
+.newsletter label {
+  display: block;
+  color: #dadada;
+  font-size: 0.9375rem;
+  margin-bottom: 0.375rem;
+}
+
+.signup-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7.25rem;
+}
+
+.signup-row input,
+.signup-row button {
+  min-height: 48px;
+  border: 0;
+  font: inherit;
+  padding: 0.75rem;
+  opacity: 1;
+  cursor: default;
+}
+
+.signup-row input {
+  width: 100%;
+  min-width: 0;
+  background: #fafafa;
+  color: #191919;
+  border-radius: 0.5rem 0 0 0.5rem;
+}
+
+.signup-row input::placeholder {
+  color: #595959;
+}
+
+.signup-row button {
+  padding: 0.75rem 0;
+  width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  background: #ad420e;
+  color: white;
+  font-weight: bold;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.terms {
+  font-size: 0.875rem;
+  color: #cecece;
+  text-align: center;
+  margin: 1rem 0 0.5rem;
+  line-height: 1.65;
+}
+
+.terms a {
+  color: inherit;
+  text-underline-offset: 0.15em;
+}
+
+.substack {
+  margin: 0;
+  color: #aaa;
+  text-align: right;
+  font-weight: bold;
+  font-size: 1.0625rem;
+}
+
+.substack svg {
+  vertical-align: -0.125rem;
+  width: 0.925rem;
+  height: 1.0625rem;
+}
+
+/* Let the email field and Subscribe button use separate rows at high zoom. */
+@media (max-width: 21rem) {
+  #sidebar {
+    padding-inline: 0.75rem;
+  }
+
+  .signup-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .signup-row input,
+  .signup-row button {
+    border-radius: 0.5rem;
+  }
+}
+
+/* The whole summary row opens its group. */
+details {
+  border-top: 1px solid #484848;
+}
+
+details:last-child {
+  border-bottom: 1px solid #484848;
+}
+
+summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.125rem 0.75rem;
+  font-size: 1.125rem;
+  font-weight: bold;
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary span,
+summary small {
+  min-width: 0;
+}
+
+summary small {
+  color: #c6c9cd;
+  font-size: 0.9375rem;
+  font-weight: normal;
+}
+
+svg {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+/* Separate the targets and make the padding part of each link. */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+li + li {
+  margin-top: 8px;
+}
+
+details a {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: 0.25rem;
+  background: #282a2c;
+  color: #8ed1ff;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.menu-button:hover,
+summary:hover,
+details a:hover {
+  background: #35393c;
+}
+
+/* Show a bright yellow outline as the user tabs through the sidebar. */
+.menu-button:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 3px solid #ffeb3b;
+  outline-offset: -3px;
+}
+
+/* Leave a gap between each focused bird's full row and its outline. */
+details a:focus-visible,
+.terms a:focus-visible {
+  outline-offset: 2px;
+}
+
+/* Static Follow graphic and birding directory link. */
+.blog-links {
+  margin: 2.5rem 0 1.75rem;
+}
+
+.follow-display {
+  cursor: default;
+  display: flex;
+  width: 8.25rem;
+  max-width: 100%;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem;
+  min-height: 44px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-decoration: none;
+  background: #486c18;
+  border: 1px solid #86ae4c;
+  border-radius: 0.25rem;
+  color: white;
+}
+
+.follow-display svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.ranking-link {
+  display: block;
+  width: 16rem;
+  max-width: 100%;
+  margin-top: 0.75rem;
+}
+
+.ranking-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.blog-links a:focus-visible {
+  outline-offset: 3px;
+}
+
+/* These two rows are display text only. */
+.blog-info {
+  padding-bottom: 2rem;
+}
+
+.blog-info p {
+  margin: 0;
+  padding: 1.25rem 0.5rem;
+  font-size: 1.1875rem;
+  font-weight: bold;
+  color: #dedede;
+}
+
+/* When space is tight, put the count under the group name. */
+@media (max-width: 20rem) {
+  summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 0.5rem;
+    padding: 0.625rem 0.5rem;
+  }
+
+  summary small {
+    grid-column: 1;
+  }
+
+  summary svg {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  details a {
+    padding-inline: 0.625rem;
+  }
+}
+
+/* Save vertical space at high zoom without shrinking the 48px menu button. */
+@media (max-height: 30rem) {
+  main {
+    --top-bar: 60px;
+  }
+
+  h1 {
+    padding: 6px 12px;
+  }
+
+  .menu-button {
+    width: 48px;
+  }
+
+  .profile {
+    padding: 1rem 0;
+  }
+
+  .avatar {
+    width: 6rem;
+  }
+
+  .profile h2 {
+    margin: 1rem 0;
+  }
+}
